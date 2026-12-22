@@ -44,7 +44,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +54,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import es.uc3m.android.test.model.Recipe
 import es.uc3m.android.test.model.Todo
@@ -76,10 +76,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TodosScreen(viewModel: RestViewModel = viewModel()) {
     val context = LocalContext.current
-    val todos by viewModel.todos.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
+    val todos by viewModel.todos.collectAsStateWithLifecycle()
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     var showDialog by remember { mutableStateOf(false) }
-    val toastMessage by viewModel.toastMessage.collectAsState()
+    val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     var isHome by remember { mutableStateOf(true) }
 
     Scaffold(
