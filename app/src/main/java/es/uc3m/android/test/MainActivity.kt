@@ -81,7 +81,6 @@ fun TodosScreen(viewModel: RestViewModel = viewModel()) {
     var showDialog by remember { mutableStateOf(false) }
     val toastMessage by viewModel.toastMessage.collectAsState()
     var isHome by remember { mutableStateOf(true) }
-    var fetching by remember { mutableStateOf(false) }
 
     Scaffold(
         floatingActionButton = {
@@ -99,12 +98,10 @@ fun TodosScreen(viewModel: RestViewModel = viewModel()) {
             if (isHome) {
                 Button(onClick = {
                     isHome = false
+                    viewModel.fetchTodos()
                 }) {
                     Text(stringResource(R.string.get_todos))
                 }
-            } else if (!fetching) {
-                viewModel.fetchTodos()
-                fetching = true
             } else if (isLoading) {
                 CircularProgressIndicator()
             } else {
